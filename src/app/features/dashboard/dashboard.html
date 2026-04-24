@@ -1,0 +1,115 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<div class="dashboard-container">
+
+  <div class="dashboard-header">
+    <div>
+      <h1>Welcome Back, Hadia <i class="fa-solid fa-user-graduate"></i></h1>
+      <p>Your learning journey at a glance</p>
+    </div>
+    <button class="add-btn" (click)="showAddForm = !showAddForm">
+      <ng-container *ngIf="showAddForm"><i class="fa-solid fa-xmark"></i> Cancel</ng-container>
+      <ng-container *ngIf="!showAddForm"><i class="fa-solid fa-plus"></i> Add Course</ng-container>
+    </button>
+  </div>
+
+  <div class="add-form" *ngIf="showAddForm">
+    <h3>Add New Course</h3>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Title *</label>
+        <input [(ngModel)]="newCourse.title" placeholder="Course title" />
+      </div>
+      <div class="form-group">
+        <label>Instructor *</label>
+        <input [(ngModel)]="newCourse.instructor" placeholder="Instructor name" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <input [(ngModel)]="newCourse.category" placeholder="e.g. Development" />
+      </div>
+      <div class="form-group">
+        <label>Duration</label>
+        <input [(ngModel)]="newCourse.duration" placeholder="e.g. 8 weeks" />
+      </div>
+      <div class="form-group full-width">
+        <label>Description</label>
+        <textarea [(ngModel)]="newCourse.description" placeholder="Course description"></textarea>
+      </div>
+      <div class="form-group full-width">
+        <label>Thumbnail URL</label>
+        <input [(ngModel)]="newCourse.thumbnail" placeholder="https://... (optional)" />
+      </div>
+    </div>
+    <button class="submit-btn" (click)="addCourse()">
+      Add Course
+    </button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-book"></i></div>
+      <div class="stat-info">
+        <h3>{{ enrolledCourses.length }}</h3>
+        <p>Enrolled Courses</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+      <div class="stat-info">
+        <h3>{{ averageProgress }}%</h3>
+        <p>Average Progress</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="stat-info">
+        <h3>{{ completedCourses.length }}</h3>
+        <p>Completed</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+      <div class="stat-info">
+        <h3>{{ courses.length }}</h3>
+        <p>Total Courses</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchText" placeholder="Search by title, category or instructor..."
+      class="search-input" />
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card" *ngFor="let course of courses | filter:searchText">
+      <div class="card-thumbnail">
+        <img [src]="course.thumbnail" [alt]="course.title" />
+        <span class="category-badge">{{ course.category }}</span>
+        <span class="enrolled-badge" *ngIf="course.enrolled">
+          <i class="fa-solid fa-check"></i> Enrolled
+        </span>
+      </div>
+      <div class="card-body">
+        <h3>{{ course.title }}</h3>
+        <p class="description">{{ course.description }}</p>
+        <div class="card-meta">
+          <span><i class="fa-solid fa-chalkboard-user"></i> {{ course.instructor }}</span>
+          <span><i class="fa-solid fa-clock"></i> {{ course.duration }}</span>
+        </div>
+        <div class="progress-section" *ngIf="course.enrolled">
+          <div class="progress-label">
+            <span>Progress</span>
+            <span>{{ course.progress }}%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="course.progress"
+              [style.background]="getProgressColor(course.progress)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

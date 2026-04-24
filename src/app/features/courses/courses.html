@@ -1,0 +1,75 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<div class="courses-container">
+
+  <div class="courses-header">
+    <h1>All Courses <i class="fa-solid fa-book"></i> </h1>
+    <p>Find and Start a Course</p>
+  </div>
+
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchText" placeholder="Search courses..." class="search-input" />
+  </div>
+
+  <div class="category-filter">
+    <button *ngFor="let cat of categories" class="cat-btn" [class.active]="selectedCategory === cat"
+      (click)="selectedCategory = cat; currentPage = 1">
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="sort-container">
+    <span>Sort by:</span>
+    <button class="sort-btn" [class.active]="sortField === 'title'" (click)="toggleSort('title')">
+      Title 
+      <ng-container *ngIf="sortField === 'title'">
+        <i class="fa-solid" [class.fa-arrow-up]="sortDirection === 'asc'" [class.fa-arrow-down]="sortDirection === 'desc'"></i>
+      </ng-container>
+    </button>
+    <button class="sort-btn" [class.active]="sortField === 'progress'" (click)="toggleSort('progress')">
+      Progress 
+      <ng-container *ngIf="sortField === 'progress'">
+        <i class="fa-solid" [class.fa-arrow-up]="sortDirection === 'asc'" [class.fa-arrow-down]="sortDirection === 'desc'"></i>
+      </ng-container>
+    </button>
+  </div>
+
+  <div class="courses-grid">
+    <div class="course-card" *ngFor="let course of paginatedCourses
+        | filter:searchText
+        | sort:sortField:sortDirection">
+
+      <div class="card-thumbnail">
+        <img [src]="course.thumbnail" [alt]="course.title" />
+        <span class="category-badge">{{ course.category }}</span>
+      </div>
+
+      <div class="card-body">
+        <h3>{{ course.title }}</h3>
+        <p class="description">{{ course.description }}</p>
+        <div class="card-meta">
+          <span><i class="fa-solid fa-chalkboard-user"></i> {{ course.instructor }}</span>
+          <span><i class="fa-solid fa-clock"></i> {{ course.duration }}</span>
+        </div>
+        <button class="enroll-btn" [class.enrolled]="isEnrolled(course)" [disabled]="isEnrolled(course)"
+          (click)="enroll(course.id)">
+          <ng-container *ngIf="isEnrolled(course)"><i class="fa-solid fa-check"></i> Enrolled</ng-container>
+          <ng-container *ngIf="!isEnrolled(course)">Enroll Now</ng-container>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button class="page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+      <i class="fa-solid fa-arrow-left"></i> Prev
+    </button>
+    <button *ngFor="let page of pageNumbers" class="page-btn" [class.active]="currentPage === page"
+      (click)="goToPage(page)">
+      {{ page }}
+    </button>
+    <button class="page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)">
+      Next <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+
+</div>
